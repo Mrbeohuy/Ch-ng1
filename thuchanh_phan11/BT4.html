@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In Dãy Fibonacci</title>
+</head>
+<body>
+    <h1>BT1</h1>
+
+    <button onclick="kiemTra1()">Kiểm tra</button>
+    <p id="result1"></p>
+
+    <script>
+        function kiemTra1() {
+            let x = [0, 1];
+
+            for (let i = 2; i < 100; i++) {
+                x[i] = x[i - 1] + x[i - 2];
+            }
+
+            // In từng số Fibonacci xuống dòng
+            document.getElementById("result1").innerHTML = x.join("<br>");
+        }
+
+
+        document.write("<h1>BT2</h1>");
+    document.write(`
+                <p></p>
+                <input type="number" id="BT2" placeholder="Nhập số">
+                <button onclick="kiemTra2()">Kiểm tra</button>
+                <p id="result2"></p>
+            `);
+        function kiemTra2(){
+            let x = parseInt(document.getElementById("BT2").value);
+            let tong=1;
+            for (let i=1;i<=x;i++){
+                tong*=i;
+            }
+            document.getElementById("result2").innerText = tong;
+        }
+
+
+        document.write("<h1>BT3</h1>");
+    document.write(`
+                <p></p>
+                <input type="number" id="BT3" placeholder="Nhập số">
+                <button onclick="kiemTra3()">Kiểm tra</button>
+                <p id="result3"></p>
+            `);
+        function kiemTra3(){
+           let n = parseInt( document.getElementById("BT3").value);
+            for(let i=1;i<=n;i++){
+                document.write("<br>");
+                for(let j=1;j<=i;j++){
+                    document.write("*");
+                }
+            }
+    
+        }
+        document.write("<h1>BT4</h1>");
+    document.write(`
+                <p></p>
+                <input type="number" id="BT4" placeholder="Nhập số">
+                <button onclick="kiemTra4()">Kiểm tra</button>
+                <p id="result4"></p>
+            `);
+            function kiemTra4(){
+                let n = parseInt( document.getElementById("BT4").value);
+            for(let i=n;i>=0;i--){
+                document.write("<br>");
+                for(let j=1;j<=i;j++){
+                    document.write("*");
+                }
+            }
+    
+        }
+
+
+
+        document.write("<h1>BT5</h1>");
+    document.write(`
+                <p></p>
+                <input type="number" id="BT5" placeholder="Nhập số">
+                <button onclick="kiemTra5()">Kiểm tra</button>
+                <p id="result4"></p>
+            `);
+            function kiemTra5(){
+                let n = parseInt( document.getElementById("BT5").value);
+            for(let i=1;i<=n;i++){
+                document.write("<br>")
+                for(let j=1;j<=n-i;j++){
+                    document.write("&nbsp;");
+                }
+                for(let k=1;k<=i;k++){
+                    document.write("*");
+                }
+            }
+    
+        }
+
+        document.write("<h1>BT6</h1>");
+    document.write(`
+                <p></p>
+                <input type="number" id="BT6" placeholder="Nhập số">
+                <button onclick="kiemTra6()">Kiểm tra</button>
+                <p id="result6"></p>
+            `);
+            function kiemTra6(){
+                let n = parseInt( document.getElementById("BT6").value);
+            for(let i=n;i>=0;i--){
+                document.write("<br>")
+                for(let j=1;j<=n-i;j++){
+                    document.write("&nbsp;");
+                }
+                for(let k=1;k<=i;k++){
+                    document.write("*");
+                }
+                
+                
+            }
+    
+        }
+
+
+        document.write("<h1>BT6</h1>");
+document.write(`
+    <p></p>
+    <input type="number" id="width" placeholder="Nhập chiều rộng">
+    <input type="number" id="height" placeholder="Nhập chiều cao">
+    <button onclick="veHinhChuNhat()">Vẽ hình chữ nhật</button>
+    <p></p>
+`);
+
+function veHinhChuNhat() {
+    let width = parseInt(document.getElementById("width").value);
+    let height = parseInt(document.getElementById("height").value);
+
+    document.write("<br>"); // Xuống dòng
+    for (let i = 0; i < height; i++) {
+        for (let j = 0; j < width; j++) {
+            // Vẽ cạnh trên, dưới, trái, phải
+            if (i === 0 || i === height - 1 || j === 0 || j === width - 1) {
+                document.write("*");
+            } else {
+                document.write("&nbsp;&nbsp;"); // Khoảng trắng bên trong
+            }
+        }
+        document.write("<br>"); // Xuống dòng
+    }
+}
+
+    
+        
+    </script>
+</body>
+</html>

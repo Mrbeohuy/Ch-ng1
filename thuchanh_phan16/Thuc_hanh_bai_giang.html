@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="myCanvas" width="200" height="100" style="border:1px solid #d3d3d3;">
+        Your browser does not support the HTML5 canvas tag.</canvas>
+        <canvas id="myCanvas" width="200" height="100" style="border:1px solid #d3d3d3;">
+            Your browser does not support the HTML5 canvas tag.</canvas>
+            <canvas id="myCanvas" width="200" height="100" style="border:1px solid #d3d3d3;">
+                Your browser does not support the HTML5 canvas tag.</canvas>
+</body>
+<script>
+    // Khởi tạo lớp
+    function student(id,name,address){
+        this.id = id;
+        this.name = name;
+        this.address = address;
+        this.getInfor = function(){
+            return "ID: "+this.id + " Name: "+this.name+" Address: "+this.address;
+        }
+    }
+    // tạo object
+    var student = new student(1,"Huy","ĐB");
+    document.write(student.name);
+    console.log(student.name);
+    //Khai báo object 
+    // name dùng{} vì nó có 	{ key: value }
+    // interests dùng ngoặc [] vì nó là mảng và chỉ chứa giá trị
+    let person ={
+        name:{first:"bob",last:"smith"},
+        age:32,
+        interests:['music', 'skiing'],
+        greeting: function(){
+            alert('Hi! I\'m ' + this.name.first+" .");
+        }
+
+    };
+    //Truy xuất thuộc tính và phương thức
+    console.log(person.name.last);
+    console.log(person.interests);
+    console.log(person.greeting);
+    //output: ƒ (){
+    //     alert('Hi! I\'m ' + this.name.first+" .");
+    // }
+    person.greeting();  //output:Hi! I'm bob . 
+    // Cập nhật giá trị thuộc tính:
+    person.age = 45 
+    person.name.last ="Huy";
+    console.log(person.age);
+    console.log(person.name.last);
+    //Thêm thuộc tính hoặc phương thức mới:
+    person.height = "1.8";
+    person.sayGoodbye = function(){
+        alert('Goodbye!');  
+    }
+    console.log(person.height);
+    person.sayGoodbye();
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////vẽ canvas
+<canvas id="myCanvas" width="200" height="100" style="border:1px solid #d3d3d3;">
+    Your browser does not support the HTML5 canvas tag.</canvas>
+    var c = document.getElementById("myCanvas");
+var ctx = c.getContext("2d");
+ctx.beginPath();
+ctx.arc(95,50,40,0,2*Math.PI);
+ctx.stroke();
+
+var c = document.getElementById("myCanvas");
+var ctx = c.getContext("2d");
+
+// Create gradient
+var grd = ctx.createLinearGradient(0,0,200,0);
+grd.addColorStop(0,"red");
+grd.addColorStop(1,"white");
+
+// Fill with gradient
+ctx.fillStyle = grd;
+ctx.fillRect(10,10,150,80);
+</script>
+</html>

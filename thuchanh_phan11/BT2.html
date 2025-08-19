@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+    
+        <p></p>
+        <input type="number" id="kiemTra" placeholder="">
+        <button onclick="kiemTra()">Kiểm tra</button>
+        <p id="result"></p>
+
+</body>
+<script>
+    
+    
+        
+        function kiemTra(){
+            let x=parseInt(document.getElementById("kiemTra").value);
+           
+            if(x<2){
+                document.getElementById("result").innerText = "Nhap so lon hon 2";
+            }else{
+                let kq =true;
+                for(let i=2;i<x;i++){
+                    if(x%i===0){
+                        kq=false;
+                        break;
+
+                    }
+                }
+
+
+
+                if(kq){
+                document.getElementById("result").innerText = "so nguyen to";
+
+            }else{
+                document.getElementById("result").innerText = "khong la so nguyen to";
+            }
+            }
+            
+        }
+
+
+
+
+
+        
+
+</script>
+</html>

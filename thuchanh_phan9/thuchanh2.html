@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Move Nobita Image</title>
+</head>
+<body onload="docReady()">
+
+<img id="nobita" src="https://bedental.vn/wp-content/uploads/2022/11/f99a5cc9ebcceba1dd49af0d509732dc.jpg" style="position: absolute; left: 0; top: 0;" height="500" width="500"/>
+
+<script>
+    // Hàm di chuyển Nobita lên
+    function upArrowPressed() {
+        var element = document.getElementById("nobita");
+        element.style.top = parseInt(element.style.top) - 5 + 'px';
+    }
+
+    // Hàm di chuyển Nobita xuống
+    function downArrowPressed() {
+        var element = document.getElementById("nobita");
+        element.style.top = parseInt(element.style.top) + 5 + 'px';
+    }
+
+    // Hàm di chuyển Nobita sang trái
+    function leftArrowPressed() {
+        var element = document.getElementById("nobita");
+        element.style.left = parseInt(element.style.left) - 5 + 'px';
+    }
+
+    // Hàm di chuyển Nobita sang phải
+    function rightArrowPressed() {
+        var element = document.getElementById("nobita");
+        element.style.left = parseInt(element.style.left) + 5 + 'px';
+    }
+
+    // Hàm xử lý khi một phím được nhấn
+    function moveSelection(evt) {
+        switch (evt.keyCode) {
+            case 37: // Mũi tên trái
+                leftArrowPressed();
+                break;
+            case 39: // Mũi tên phải
+                rightArrowPressed();
+                break;
+            case 38: // Mũi tên lên
+                upArrowPressed();
+                break;
+            case 40: // Mũi tên xuống
+                downArrowPressed();
+                break;
+        }
+    }
+
+    // Hàm gán sự kiện khi trang tải xong
+    function docReady() {
+        window.addEventListener('keydown', moveSelection);
+    }
+
+    // Gọi hàm docReady khi trang đã tải xong
+    window.onload = docReady;
+</script>
+
+</body>
+</html>

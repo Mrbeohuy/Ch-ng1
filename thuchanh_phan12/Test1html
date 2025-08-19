@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+  var doAn = ["banh","keo","coca","pei"];
+  var luuTru = "";
+  for(let i=0;i<doAn.length;i++){
+    luuTru+=doAn[i]+" ";
+  }
+  document.write(luuTru);
+  
+  let cars = ["B", "C", "A", "D", "F", "G"]; 
+//   cars.sort(); document.write(cars); // ["BMW", "Subaru", "Toyota"]
+
+
+cars.reverse();
+document.write(cars);
+let points = [40, 100, 1, 5, 25, 10]; 
+points.sort((a, b) => b - a); 
+document.write(points);
+// Tăng dần points.sort((a, b) => b - a); 
+// // Giảm dần
+
+
+</script>
+</html>

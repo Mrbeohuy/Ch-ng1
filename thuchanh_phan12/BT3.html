@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Nhập 1 số trong mảng để biết vị trí của nó trong mảng</h1>
+    <input type="text" id="kiemTra">
+    <button  onclick="kiemTra()">kiểm tra</button>
+    <p id="kQ">kết quả</p>
+</body>
+<script>
+    function kiemTra(){
+        
+        var x = document.getElementById("kiemTra").value;
+        var mang = [-3, 5, 1, 3, 2, 10];
+        
+        for(let i=0;i<mang.length;i++){
+            if(mang[i]==x){
+                document.write("Vị trí của " + x + " trong mảng là "+ i);
+                
+                
+            }
+        }
+        
+    }
+</script>
+</html>

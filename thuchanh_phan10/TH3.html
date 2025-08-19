@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Nhập số từ 1 đến 10</h1>
+  <label for="so">Nhập số:</label>
+  <input type="text" id="so">
+  <button id="btn" onclick="nhapSo()">Gửi</button>
+  <p id="result"></p> <!-- Hiển thị kết quả -->
+</body>
+<script>
+  function nhapSo() {
+    var x;
+    do {
+      x = parseInt(document.getElementById("so").value);
+
+      if (x < 1 || x > 10) {
+        document.getElementById("result").textContent = "Nhập số thất bại! Vui lòng nhập lại.";
+        document.getElementById("result").style.color = "red";
+        return; // Kết thúc function nếu nhập sai
+      }
+
+    } while (x < 1 || x > 10);
+
+    // Nếu nhập đúng, hiển thị thông báo thành công
+    document.getElementById("result").textContent = "Nhập số thành công!";
+    document.getElementById("result").style.color = "green";
+  }
+</script>
+</html>

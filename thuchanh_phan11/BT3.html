@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>BT1</h1>
+    
+    
+
+</body>
+<script>
+    for(let i=1;i<=100;i++){
+        document.write(" "+i);
+        if(i==99){
+            break;
+        }
+    }
+    document.write("<h1>BT2</h1>");
+    document.write(`
+                <p></p>
+                <input type="number" id="BT2" placeholder="Nhập số">
+                <button onclick="kiemTra2()">Kiểm tra</button>
+                <p id="result2"></p>
+            `);
+    function kiemTra2(){
+        let x=parseInt(document.getElementById("BT2").value);
+        if(x>100){
+            document.getElementById("result2").innerText = "giam nhiet do";
+        }
+        if(x<20){
+            document.getElementById("result2").innerText = "tang nhiet do";
+        }
+    }
+    document.write("<h1>BT6</h1>");
+    document.write(`
+                <p></p>
+                <input type="number" id="BT6" placeholder="Nhập số">
+                <button onclick="kiemTra6()">Kiểm tra</button>
+                <p id="result6"></p>
+                <p id="result6.1"></p>
+            `);
+    function kiemTra6(){
+        
+        let dem=0;
+        let tong=0;
+        for(let i=7;i<=7*30;i++){
+            if(i%7==0){
+                tong= tong+i;
+                dem++;
+            }
+        }
+        document.getElementById("result6").innerText = tong;
+        document.getElementById("result6.1").innerText = dem;
+
+    }
+    document.write("<h1>BT7</h1>");
+    document.write(`
+                <p></p>
+                <input type="number" id="BT7" placeholder="Nhập số">
+                <button onclick="kiemTra7()">Kiểm tra</button>
+                <p id="result7"></p>
+                <p id="result7.1"></p>
+            `);
+        function kiemTra7(){
+
+            let x;
+            for(let i=1;i<=100;i++){
+                if(i%3!=0 && i%5!=0){
+                document.write(" "+i);}
+            if(i%3==0 && i%5!=0){
+                x = " Fizz ";
+                document.write(x);
+            }if(i%5==0 && i%3!=0){
+                x = " Buzz ";
+                document.write(x);
+            }if(i%3==0 && i%5==0){
+                x = " FizzBuzz ";
+                document.write(x);
+            }
+            
+
+            }
+        }
+        
+</script>
+</html>

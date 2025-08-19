@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    var array= [7, 12, 6, 9, 20, 56, 89];
+    var x = array[0];
+    function gtNN(){
+        for(let i=0;i<array.length;i++){
+            if(x>array[i]){
+                x =array[i];
+            }
+
+            
+        }
+        return x;
+
+    }
+    gtNN();
+    function swap(c, d) {
+var temp = c;
+var c = d;
+var d = temp;
+
+document.write("c = "+c);
+document.write("<br>");
+document.write("d = "+d);
+document.write("<br>");
+}
+
+var a = 5;
+var b = 10;
+swap(a, b);
+document.write("a = " + a + ", b = " + b);
+
+function add(a, b) {
+return a + b;
+}
+
+var sum = add(40, 4);
+document.write("Kết quả là: " + sum);
+   
+</script>
+</html>

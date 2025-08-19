@@ -1,0 +1,38 @@
+<html lang="en">
+
+<body>
+ <h3>Caro Game Simple</h3>
+ <p id="carogame" >
+    <label for="">Nhập x: </label>
+    <input type="text" id="x">
+    <label for="">Nhập y: </label>
+    <input type="text" id="y">
+ <input type="button" value="Change Value" onclick="changeValue()">
+</body>
+<script>
+   
+function changeValue(){
+   
+    var mang2Chieu = [
+        [0,0,0,0,0],
+        [0,0,0,0,0],
+        [0,0,0,0,0],
+        [0,0,0,0,0],
+        [0,0,0,0,0],
+    ];
+    
+    let x = document.getElementById("x").value;
+    let y = document.getElementById("y").value;
+    for(var i=0;i<mang2Chieu.length;i++){
+        document.write("<br>");
+        
+        for(let j = 0;j<mang2Chieu[i].length;j++){
+           
+            document.write(mang2Chieu[i][j]);
+            mang2Chieu[x][y] = "X";
+        }
+    }
+}
+</script>
+
+</html>

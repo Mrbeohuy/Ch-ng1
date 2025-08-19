@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Lãi Kép Ngân Hàng</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: darkblue;
+        }
+        #ketQua {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Tính Lãi Kép Ngân Hàng</h2>
+
+    <label for="tienGoc">Số tiền gửi ban đầu (VND):</label><br>
+    <input type="number" id="tienGoc" placeholder="Nhập số tiền"><br>
+
+    <label for="laiSuat">Lãi suất hàng tháng (%):</label><br>
+    <input type="number" id="laiSuat" placeholder="Nhập lãi suất"><br>
+
+    <label for="soThang">Số tháng gửi:</label><br>
+    <input type="number" id="soThang" placeholder="Nhập số tháng"><br>
+
+    <button onclick="tinhLaiKep()">Tính lãi</button>
+
+    <div id="ketQua"></div>
+
+    <script>
+        function tinhLaiKep() {
+            // Lấy dữ liệu từ người dùng
+            let tienGoc = parseFloat(document.getElementById("tienGoc").value);
+            let laiSuatThang = parseFloat(document.getElementById("laiSuat").value);
+            let soThang = parseInt(document.getElementById("soThang").value);
+
+            // Kiểm tra dữ liệu hợp lệ
+            if (isNaN(tienGoc) || isNaN(laiSuatThang) || isNaN(soThang) || tienGoc <= 0 || laiSuatThang <= 0 || soThang <= 0) {
+                document.getElementById("ketQua").innerHTML = "Vui lòng nhập số hợp lệ!";
+                return;
+            }
+
+            // Chuyển lãi suất từ % sang dạng thập phân
+            let r = laiSuatThang / 100;
+
+            // Tính toán theo công thức lãi kép
+            let tongTien = tienGoc * Math.pow((1 + r), soThang);
+            let soLai = tongTien - tienGoc;
+
+            // Hiển thị kết quả
+            document.getElementById("ketQua").innerHTML = 
+                `📌 Số tiền cuối cùng: <b>${tongTien.toFixed(2)}</b> VND <br> 
+                 💰 Tổng tiền lãi: <b>${soLai.toFixed(2)}</b> VND`;
+        }
+    </script>
+
+</body>
+</html>

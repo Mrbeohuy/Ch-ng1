@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="xinChao()">Click me</button>
+    <h1>Tính bình phương</h1>
+    <label for="">Nhập số: </label>
+    <input type="text" id="nhapSo">
+    <button onclick="binhPhuong()">Nhấn nút</button>
+    <p id="kQ">Kết quả</p>
+</body>
+<script>
+    //hàm ko tham số
+    function xinChao(){
+        alert("xin chao");
+
+    }
+    //hàm có tham số
+    function tong(a,b){
+return a+b;
+    }
+    var Tong = tong(10,11);
+    alert(Tong);
+function binhPhuong(){
+    let x = parseInt(document.getElementById("nhapSo").value);
+    let kQ = x*x;
+    document.getElementById("kQ").innerText = kQ;
+}
+</script>
+</html>
